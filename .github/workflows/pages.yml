@@ -1,0 +1,54 @@
+name: Deploy site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Fill in contact details from secrets
+        env:
+          SITE_NAME: ${{ secrets.SITE_NAME }}
+          SITE_STREET: ${{ secrets.SITE_STREET }}
+          SITE_CITY: ${{ secrets.SITE_CITY }}
+          SITE_EMAIL: ${{ secrets.SITE_EMAIL }}
+        run: |
+          python3 - <<'PY'
+          import html, os, pathlib, sys
+          values = {k: os.environ.get('SITE_' + k, '') for k in ('NAME', 'STREET', 'CITY', 'EMAIL')}
+          missing = [k for k, v in values.items() if not v]
+          if missing:
+              sys.exit('Missing secrets: ' + ', '.join('SITE_' + k for k in missing))
+          for page in pathlib.Path('.').rglob('*.html'):
+              text = page.read_text(encoding='utf-8')
+              for key, value in values.items():
+                  text = text.replace(f'%%{key}%%', html.escape(value))
+              page.write_text(text, encoding='utf-8')
+          left = [str(p) for p in pathlib.Path('.').rglob('*.html') if '%%' in p.read_text(encoding='utf-8')]
+          if left:
+              sys.exit('Unfilled tokens in: ' + ', '.join(left))
+          PY
+
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: .
+      - id: deployment
+        uses: actions/deploy-pages@v5
