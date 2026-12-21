@@ -1,10 +1,56 @@
 <!DOCTYPE html>
 <html lang="en">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Legal Notice – Kachli</title><link rel="stylesheet" href="../style.css"></head>
+<title>Legal Notice – Kachli</title><link rel="stylesheet" href="../style.css?v=0bb60bee"></head>
 <body>
-<header><a class="brand" href="../">Kachli</a><nav><a href="../privacy/">Privacy</a><a href="../terms/">Terms</a></nav></header>
+<header><nav><a href="../privacy/">Privacy</a><a href="../terms/">Terms</a></nav></header>
 <main>
+<div class="tiles small" role="img" aria-label="Kachli">
+<button class="tile" type="button" tabindex="-1" aria-hidden="true" style="--tilt:-4deg;--nudge:-1px"><span class="l">K</span><span class="v">4</span></button>
+<button class="tile" type="button" tabindex="-1" aria-hidden="true" style="--tilt:3deg;--nudge:2px"><span class="l">A</span><span class="v">1</span></button>
+<button class="tile" type="button" tabindex="-1" aria-hidden="true" style="--tilt:-2deg;--nudge:0px"><span class="l">C</span><span class="v">3</span></button>
+<button class="tile" type="button" tabindex="-1" aria-hidden="true" style="--tilt:4deg;--nudge:-2px"><span class="l">H</span><span class="v">3</span></button>
+<button class="tile" type="button" tabindex="-1" aria-hidden="true" style="--tilt:-3deg;--nudge:1px"><span class="l">L</span><span class="v">1</span></button>
+<button class="tile" type="button" tabindex="-1" aria-hidden="true" style="--tilt:2deg;--nudge:-1px"><span class="l">I</span><span class="v">1</span></button>
+</div>
+<script>
+(() => {
+  const tiles = [...document.querySelectorAll('.tile')];
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const tilt = t => parseFloat(getComputedStyle(t).getPropertyValue('--tilt'));
+  // The drop: speeds up as it falls, squashes on impact, bounces twice and settles.
+  const drop = (t, i) => {
+    const a = tilt(t);
+    t.animate([
+      { transform: `translateY(-320px) rotate(${a * 4}deg) scale(1,1)`, opacity: 0, offset: 0, easing: 'ease-in' },
+      { opacity: 1, offset: 0.05, easing: 'ease-in' },
+      { transform: 'translateY(0) rotate(0deg) scale(1.14,0.86)', offset: 0.45, easing: 'ease-out' },
+      { transform: `translateY(-22px) rotate(${-a * 0.8}deg) scale(1,1)`, offset: 0.64, easing: 'ease-in' },
+      { transform: 'translateY(0) rotate(0deg) scale(1,1)', offset: 0.82, easing: 'ease-out' },
+      { transform: 'translateY(-6px) rotate(0deg) scale(1,1)', offset: 0.91, easing: 'ease-in' },
+      { transform: 'translateY(0) rotate(0deg) scale(1,1)', opacity: 1, offset: 1 }
+    ], { duration: 760, delay: 250 + i * 80, fill: 'backwards' });
+  };
+  // A quick jump with a little wobble.
+  const hop = t => {
+    if (t.hopping) return;
+    t.hopping = true;
+    t.animate([
+      { transform: 'translateY(0) rotate(0deg) scale(1)' },
+      { transform: 'translateY(-16px) rotate(-8deg) scale(1.12)', offset: 0.28, easing: 'cubic-bezier(.2,.8,.3,1)' },
+      { transform: 'translateY(-10px) rotate(6deg) scale(1.08)', offset: 0.45 },
+      { transform: 'translateY(2px) rotate(-1deg) scale(0.99)', offset: 0.75 },
+      { transform: 'translateY(0) rotate(0deg) scale(1)' }
+    ], { duration: 520 }).finished.then(() => { t.hopping = false; });
+  };
+  tiles.forEach((t, i) => {
+    if (!still) drop(t, i);
+    t.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hop(t); });
+    t.addEventListener('click', () => hop(t));
+  });
+})();
+</script>
+
 <h1>Legal Notice.</h1>
 
 
