@@ -1,6 +1,6 @@
 # kachli-site
 
-Website for the Kachli word game, served by GitHub Pages at https://cheyer.github.io/kachli-site/.
+Website for the Kachli word game, served by GitHub Pages at https://kach.li/.
 
 - `index.html`, `privacy/`, `terms/`, `legal-notice/`: English
 - `de/`, `datenschutz/`, `nutzungsbedingungen/`, `impressum/`: German
