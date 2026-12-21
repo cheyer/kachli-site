@@ -4,7 +4,10 @@
 body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.65 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
 header{max-width:46rem;margin:0 auto;padding:1.25rem;display:flex;justify-content:flex-end;align-items:center}
 .brand{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:1.25rem;color:var(--fg);text-decoration:none}
-nav a{display:inline-block;margin-left:.4rem;padding:.25rem .75rem;border-radius:999px;background:var(--chip);color:var(--fg);text-decoration:none;font-size:.9rem;font-weight:600}
+nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:.4rem}
+@media (max-width:400px){header{padding:1rem .75rem}nav{gap:.3rem}nav a{font-size:.8rem;padding:.2rem .55rem}}
+nav a.lang{background:none;border:1.5px solid var(--chip)}
+nav a{display:inline-block;padding:.25rem .75rem;border-radius:999px;background:var(--chip);color:var(--fg);text-decoration:none;font-size:.9rem;font-weight:600}
 main{max-width:40rem;margin:0 auto;padding:2rem 1.25rem 4rem}
 h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(2.4rem,7vw,3.6rem);line-height:1.05;text-align:center;margin:1rem 0 .5rem;letter-spacing:-.02em}
 .updated{text-align:center;color:var(--muted);margin:0 0 3rem}

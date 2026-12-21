@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="de">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nutzungsbedingungen – Kachli</title><link rel="stylesheet" href="../style.css?v=b5225d5e">
+<link rel="alternate" hreflang="en" href="../terms/"></head>
+<body>
+<header><nav><a href="../datenschutz/">Datenschutz</a><a href="../nutzungsbedingungen/">Bedingungen</a><a href="../terms/" hreflang="en" lang="en" class="lang" aria-label="English">EN</a></nav></header>
+<main>
+<div class="tiles small" role="img" aria-label="Kachli">
+<button class="tile" type="button" tabindex="-1" aria-hidden="true" style="--tilt:-4deg;--nudge:-1px"><span class="l">K</span><span class="v">4</span></button>
+<button class="tile" type="button" tabindex="-1" aria-hidden="true" style="--tilt:3deg;--nudge:2px"><span class="l">A</span><span class="v">1</span></button>
+<button class="tile" type="button" tabindex="-1" aria-hidden="true" style="--tilt:-2deg;--nudge:0px"><span class="l">C</span><span class="v">3</span></button>
+<button class="tile" type="button" tabindex="-1" aria-hidden="true" style="--tilt:4deg;--nudge:-2px"><span class="l">H</span><span class="v">3</span></button>
+<button class="tile" type="button" tabindex="-1" aria-hidden="true" style="--tilt:-3deg;--nudge:1px"><span class="l">L</span><span class="v">1</span></button>
+<button class="tile" type="button" tabindex="-1" aria-hidden="true" style="--tilt:2deg;--nudge:-1px"><span class="l">I</span><span class="v">1</span></button>
+</div>
+<script>
+(() => {
+  const tiles = [...document.querySelectorAll('.tile')];
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const tilt = t => parseFloat(getComputedStyle(t).getPropertyValue('--tilt'));
+  // The drop: speeds up as it falls, squashes on impact, bounces twice and settles.
+  const drop = (t, i) => {
+    const a = tilt(t);
+    t.animate([
+      { transform: `translateY(-320px) rotate(${a * 4}deg) scale(1,1)`, opacity: 0, offset: 0, easing: 'ease-in' },
+      { opacity: 1, offset: 0.05, easing: 'ease-in' },
+      { transform: 'translateY(0) rotate(0deg) scale(1.14,0.86)', offset: 0.45, easing: 'ease-out' },
+      { transform: `translateY(-22px) rotate(${-a * 0.8}deg) scale(1,1)`, offset: 0.64, easing: 'ease-in' },
+      { transform: 'translateY(0) rotate(0deg) scale(1,1)', offset: 0.82, easing: 'ease-out' },
+      { transform: 'translateY(-6px) rotate(0deg) scale(1,1)', offset: 0.91, easing: 'ease-in' },
+      { transform: 'translateY(0) rotate(0deg) scale(1,1)', opacity: 1, offset: 1 }
+    ], { duration: 760, delay: 250 + i * 80, fill: 'backwards' });
+  };
+  // A quick jump with a little wobble.
+  const hop = t => {
+    if (t.hopping) return;
+    t.hopping = true;
+    t.animate([
+      { transform: 'translateY(0) rotate(0deg) scale(1)' },
+      { transform: 'translateY(-16px) rotate(-8deg) scale(1.12)', offset: 0.28, easing: 'cubic-bezier(.2,.8,.3,1)' },
+      { transform: 'translateY(-10px) rotate(6deg) scale(1.08)', offset: 0.45 },
+      { transform: 'translateY(2px) rotate(-1deg) scale(0.99)', offset: 0.75 },
+      { transform: 'translateY(0) rotate(0deg) scale(1)' }
+    ], { duration: 520 }).finished.then(() => { t.hopping = false; });
+  };
+  tiles.forEach((t, i) => {
+    if (!still) drop(t, i);
+    t.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hop(t); });
+    t.addEventListener('click', () => hop(t));
+  });
+})();
+</script>
+
+<h1>Nutzungs&shy;bedingungen.</h1>
+<p class="updated">Stand: [Datum]</p>
+<section><div class="num">1</div><div><h2>Wer wir sind</h2>
+<p>Kachli ist ein Wortspiel für iPhone und iPad von Christian Heyer, [Anschrift], Deutschland (siehe <a href="../impressum/">Impressum</a>). Du bekommst es im App Store von Apple; für den Download gelten Apples Bedingungen.</p></div></section>
+<section><div class="num">2</div><div><h2>Kostenlos</h2>
+<p>Kachli ist kostenlos. Es gibt keine Konten, keine Käufe und keine Werbung. Online spielen geht über Apples Game Center und braucht einen Apple Account.</p></div></section>
+<section><div class="num">3</div><div><h2>Fair spielen</h2>
+<p>Sei nett zu den Leuten, mit denen du online spielst, und benutz keine Tools, die schummeln oder das Spiel manipulieren. Wenn dich jemand nervt, kannst du ihn in Game Center bei Apple melden.</p></div></section>
+<section><div class="num">4</div><div><h2>Wortlisten sind nicht perfekt</h2>
+<p>Unsere Wortlisten stammen aus dem Free German Dictionary (Deutsch) und YAWL (Englisch). Manchmal fehlt ein echtes Wort, oder ein Wort zählt, das nicht zählen sollte. Tipp im Spiel auf das Wort und wähl Melden, dann schauen wir es uns an.</p></div></section>
+<section><div class="num">5</div><div><h2>Deine Ideen</h2>
+<p>Wenn du uns Ideen oder Wortmeldungen schickst, dürfen wir sie nutzen, um Kachli besser zu machen. Danke dafür!</p></div></section>
+<section><div class="num">6</div><div><h2>Keine Garantie</h2>
+<p>Wir geben uns Mühe, dass Kachli gut läuft, können aber nicht versprechen, dass es immer verfügbar oder fehlerfrei ist. Online-Partien hängen von Game Center ab, das Apple betreibt. Auf deinem Gerät gespeicherte Partien sind weg, wenn du die App löschst.</p><p>Weil Kachli kostenlos ist, haften wir nur für Vorsatz und grobe Fahrlässigkeit. Unberührt bleibt unsere Haftung für Schäden an Leben, Körper oder Gesundheit und nach dem Produkthaftungsgesetz.</p></div></section>
+<section><div class="num">7</div><div><h2>Das Kleingedruckte</h2>
+<p>Wir können diese Bedingungen anpassen; das Datum oben zeigt die aktuelle Fassung. Es gilt deutsches Recht. Wenn du in einem anderen Land lebst, behältst du den Schutz deines dortigen Verbraucherrechts.</p></div></section>
+</main>
+<footer><a href="../de/">Kachli</a><a href="../datenschutz/">Datenschutz</a><a href="../nutzungsbedingungen/">Nutzungsbedingungen</a><a href="../impressum/">Impressum</a></footer>
+</body></html>
